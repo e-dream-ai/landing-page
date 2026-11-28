@@ -6,7 +6,8 @@ export default function CreditsSection() {
 			<p className="text-sm text-primary-light">
 				Infinidream was previously named “e-dream” and the old name still shows
 				up in a few places, like the email address, GitHub project, and the
-				company name. We’re working to update everything.
+				company name. We’re working to update everything. Infinidream is a
+				trademark of e-dream, inc.
 			</p>
 		</Section>
 	);
