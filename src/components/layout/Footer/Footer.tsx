@@ -22,6 +22,9 @@ export default function Footer() {
 				</TextLink>
 			)}
 			<p>© {new Date().getFullYear()} e-dream, inc.</p>
+			<p className="normal-case tracking-normal">
+				infinidream is a trademark of e-dream, inc.
+			</p>
 		</footer>
 	);
 }
