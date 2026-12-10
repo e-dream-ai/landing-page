@@ -34,7 +34,7 @@ Below are the changes since 0.17.3.
 - The Server unreachable indicator and the buffering moon no longer flash at startup ([#934](https://github.com/e-dream-ai/client/issues/934))
 - The "Remote" indicator is now "Server" ([#946](https://github.com/e-dream-ai/client/issues/946))
 - "Sign in" indicator when signed out; old bottom-left text removed ([#969](https://github.com/e-dream-ai/client/issues/969), [#927](https://github.com/e-dream-ai/client/issues/927))
-- Replace "Busy" with "Already open" in the indicator area & everywhere ([#981](https://github.com/e-dream-ai/client/issues/981))
+- Replace "Busy" with "Already open" in the indicator area &amp; everywhere ([#981](https://github.com/e-dream-ai/client/issues/981))
 
 ### Networking and server
 - Send an install ID and the client mode ([#922](https://github.com/e-dream-ai/client/issues/922), https://github.com/e-dream-ai/backend/issues/538 )
