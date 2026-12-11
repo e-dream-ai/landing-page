@@ -3,81 +3,104 @@
     <channel>
         <title>infinidream</title>
         <item>
-            <title>0.17.5</title>
-            <pubDate>Sun, 06 Dec 2026 19:55:49 -0500</pubDate>
-            <sparkle:version>0.17.5</sparkle:version>
-            <sparkle:shortVersionString>0.17.5</sparkle:shortVersionString>
+            <title>0.17.6</title>
+            <pubDate>Thu, 10 Dec 2026 19:17:36 -0500</pubDate>
+            <sparkle:version>0.17.6</sparkle:version>
+            <sparkle:shortVersionString>0.17.6</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>12.4</sparkle:minimumSystemVersion>
-            <enclosure url="https://github.com/e-dream-ai/client/releases/download/0.17.5/infinidream-0.17.5.dmg" length="27339943" type="application/octet-stream" sparkle:edSignature="BvciP7x5SNz1s+HGVixYQ6XoThCctKZGtcbBgUFEQR5HrVl6f6Gf7cPtedvno07pA4++3pF74tiWXc+TTmtvAQ=="/>
+            <enclosure url="https://github.com/e-dream-ai/client/releases/download/0.17.6/infinidream-0.17.6.dmg" length="27383834" type="application/octet-stream" sparkle:edSignature="DUtgonLGIWgZDo44zb/j45UruaYeoOjVy8WMNV0fwwNxnfMskALpNYjlyegtKVyQsZ0OCLz+gRWCAVMSoU9NCQ=="/>
                     <description sparkle:format="markdown">### Summary
 
-Now works with Windows Smart App Control plus many small bug fixes and improvements, including security fixes.
+- Many fixes for the settings and sign in dialogs, including switching accounts. 
+- fixed macOS colorspace conversion so reds are not blown out. 
+- smoother playback on all platforms.
+- lots of error reporting and hardening from general code and secuirty review.
 
-Below are the changes since 0.17.3.
+Below are the changes since 0.17.5.
 
-### Storage location and disk space
-- Support changing the storage location from Settings, including moving your dreams ([#603](https://github.com/e-dream-ai/client/issues/603))
-- Handle a storage location that's missing or unusable at launch (eg, an unplugged drive)  ([#925](https://github.com/e-dream-ai/client/issues/925))
-- Handle a full or read-only disk, show a red indicator for disk errors ([#903](https://github.com/e-dream-ai/client/issues/903), [#664](https://github.com/e-dream-ai/client/issues/664), [#669](https://github.com/e-dream-ai/client/issues/669))
-- A lock file that can't be created no longer causes havoc ([#664](https://github.com/e-dream-ai/client/issues/664))
-- "Storage limit" replaces "Max. disk space" and "Disk usage limit": lowering it asks before deleting dreams ([#931](https://github.com/e-dream-ai/client/issues/931), [#933](https://github.com/e-dream-ai/client/issues/933))
-- Disk tab of settings shows red lines of explanatory text for a disk errors and for a storage location problems ([#931](https://github.com/e-dream-ai/client/issues/931), [#933](https://github.com/e-dream-ai/client/issues/933))
-- No new downloads start while Settings is open ([#935](https://github.com/e-dream-ai/client/issues/935))
-- Settings, cache indexes and dream records are saved atomically; every failed save logs the file and the error ([#903](https://github.com/e-dream-ai/client/issues/903))
-- "Content folder" is now "storage location" in Settings, alerts and on-screen messages
+### Sign-in and accounts
+- Sign out opens the wizard in place and closes the websocket; the wizard has "Don't show this again" ([#1074](https://github.com/e-dream-ai/client/issues/1074))
+- Hello on every sign-in, as an hourly POST that syncs NSFW and dislikes; sign-out forgets the account ([#1076](https://github.com/e-dream-ai/client/issues/1076), [#1082](https://github.com/e-dream-ai/client/issues/1082), [#1083](https://github.com/e-dream-ai/client/issues/1083))
+- Account switch: replies that arrive after sign-out are dropped, and a lost session forgets the account ([#1076](https://github.com/e-dream-ai/client/issues/1076))
+- Wizard: sign-in errors inline, with one shared set of messages on Mac, Windows and Linux ([#1081](https://github.com/e-dream-ai/client/issues/1081))
+- Wizard: room above and below the sign-in error line ([#1096](https://github.com/e-dream-ai/client/issues/1096))
+- Wizard: double-click selects the word under the mouse in the email field, Linux and Windows ([#1098](https://github.com/e-dream-ai/client/issues/1098))
+- Validate buttons stay grey until 6 digits are in; Settings shows why a code failed ([#1062](https://github.com/e-dream-ai/client/issues/1062))
+- Signing in again with different capitals isn't an account change, Mac and Windows ([#1015](https://github.com/e-dream-ai/client/issues/1015), [#1000](https://github.com/e-dream-ai/client/issues/1000))
 
 ### Playback
-- Removed network requests from the render thread for smoother playback ([#913](https://github.com/e-dream-ai/client/issues/913), [#916](https://github.com/e-dream-ai/client/issues/916), [#917](https://github.com/e-dream-ai/client/issues/917))
-- Fix a crash on "previous" with no dream to go back to ([#914](https://github.com/e-dream-ai/client/issues/914))
-- Avoid cuts when a crossfade runs out of frames ([#890](https://github.com/e-dream-ai/client/issues/890), [#936](https://github.com/e-dream-ai/client/issues/936))
-- A dream that never shows a frame is skipped instead of buffering forever ([#926](https://github.com/e-dream-ai/client/issues/926))
-- The Server unreachable indicator and the buffering moon no longer flash at startup ([#934](https://github.com/e-dream-ai/client/issues/934))
-- The "Remote" indicator is now "Server" ([#946](https://github.com/e-dream-ai/client/issues/946))
-- "Sign in" indicator when signed out; old bottom-left text removed ([#969](https://github.com/e-dream-ai/client/issues/969), [#927](https://github.com/e-dream-ai/client/issues/927))
-- Replace "Busy" with "Already open" in the indicator area &amp; everywhere ([#981](https://github.com/e-dream-ai/client/issues/981))
+- A stuck preload froze playback and flooded the server with pings ([#1047](https://github.com/e-dream-ai/client/issues/1047))
+- Crossfades: the outgoing clip no longer freezes mid-clip ([#1070](https://github.com/e-dream-ai/client/issues/1070))
+- Shuffle: next never picks the dream already playing ([#1066](https://github.com/e-dream-ai/client/issues/1066))
+- No null dereference when the playlist changes in a seamless transition ([#990](https://github.com/e-dream-ai/client/issues/990))
+- The decoder skips other streams' packets before decoding them ([#992](https://github.com/e-dream-ai/client/issues/992))
+- Skip back sends the new position to the server, as skip forward does ([#993](https://github.com/e-dream-ai/client/issues/993))
+- The status ping copies the playing dream's uuid and fps under the player lock ([#989](https://github.com/e-dream-ai/client/issues/989))
+- A transfer that fails after a 200 status counts as a failure ([#991](https://github.com/e-dream-ai/client/issues/991))
+- An image that isn't RGBA8 is refused when loaded, naming the file ([#1058](https://github.com/e-dream-ai/client/issues/1058))
+- A damaged PNG is logged with its name instead of crashing; a missing one is logged too ([#1059](https://github.com/e-dream-ai/client/issues/1059))
 
-### Networking and server
-- Send an install ID and the client mode ([#922](https://github.com/e-dream-ai/client/issues/922), https://github.com/e-dream-ai/backend/issues/538 )
-- Drop the "native" prefix from the client type on Mac and Windows ([#906](https://github.com/e-dream-ai/client/issues/906))
-- Refactor authentication to improve maintainability ([#901](https://github.com/e-dream-ai/client/issues/901))
-- An empty session cookie from the server no longer signs the user out ([#901](https://github.com/e-dream-ai/client/issues/901))
-- A playlist or metadata fetch that fails no longer saves the error response over the cached file ([#952](https://github.com/e-dream-ai/client/issues/952))
-- Add timeouts and stall detectors to handle network failures ([#894](https://github.com/e-dream-ai/client/issues/894))
+### Indicators and HUD
+- Network and Server indicators don't show for a quick bounce; "Net" is now "Network" ([#1050](https://github.com/e-dream-ai/client/issues/1050))
+- HUD: GPU time against the frame budget, late frames, CPU per core, fewer lines ([#1069](https://github.com/e-dream-ai/client/issues/1069))
+- HUD GPU line: no made-up 0% on Linux, and the GPU % nothing showed is gone ([#1068](https://github.com/e-dream-ai/client/issues/1068))
+- Heartbeat: CPU and per-frame costs, sanity-checked and summarized by the tests ([#1067](https://github.com/e-dream-ai/client/issues/1067))
 
 ### Security
-- Open a dream's web page only when its `frontendUrl` is a clean https link ([#959](https://github.com/e-dream-ai/client/issues/959))
-- Verify UUIDs as dream and playlist ids ([#963](https://github.com/e-dream-ai/client/issues/963), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-client-security-review.md))
-- Never use server or file text as a printf format in the log ([#962](https://github.com/e-dream-ai/client/issues/962), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-client-security-review.md))
-- Delete dead code ([#964](https://github.com/e-dream-ai/client/issues/964), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-client-security-review.md))
+- Windows screensaver opens no web page ([#1005](https://github.com/e-dream-ai/client/issues/1005), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
+- Build OpenSSL so it never reads openssl.cnf by itself ([#1007](https://github.com/e-dream-ai/client/issues/1007), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
+- A dream's download link is only followed if it is https ([#1008](https://github.com/e-dream-ai/client/issues/1008), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
+- A broken settings.json is kept as settings.json.corrupt, and not logged ([#988](https://github.com/e-dream-ai/client/issues/988), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
+- Socket.IO: keep the proxy's login out of the log ([#994](https://github.com/e-dream-ai/client/issues/994), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
+- release.py: escape release notes in the appcast, and check the feed parses ([#1079](https://github.com/e-dream-ai/client/issues/1079), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
+- release.py: don't upload when the release can't be checked ([#1002](https://github.com/e-dream-ai/client/issues/1002), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-system-security-review.md))
 
-### Settings and Setup
-- Settings has Cancel and OK instead of just Close ([#931](https://github.com/e-dream-ai/client/issues/931), [#933](https://github.com/e-dream-ai/client/issues/933))
-- "Keep screensaver enabled" takes effect when saved, not at the next start ([#892](https://github.com/e-dream-ai/client/issues/892))
-- First-time setup wizard: smaller window (720x490), improved layout ([#870](https://github.com/e-dream-ai/client/issues/870))
-- Settings and first-time setup polish; proxy settings removed in favor of the system proxy ([#972](https://github.com/e-dream-ai/client/issues/972))
+### Settings
+- The first Set of a new string setting stores the value, not an empty string ([#995](https://github.com/e-dream-ai/client/issues/995))
+- Settings Disk tab: check the disk once a second, not every frame ([#1037](https://github.com/e-dream-ai/client/issues/1037))
 
 ### Windows
-- Sign the bundled DLLs to pass Smart App Control ([#930](https://github.com/e-dream-ai/client/issues/930))
-- A second signed-in user no longer runs offline in busy mode ([#902](https://github.com/e-dream-ai/client/issues/902))
-- Installer and uninstaller path fixes ([#965](https://github.com/e-dream-ai/client/issues/965), [security review](https://github.com/e-dream-ai/metarepo/blob/main/doc/2026-12-04-client-security-review.md))
-- Load the app's files from the exe's own folder ([#984](https://github.com/e-dream-ai/client/issues/984))
+- Settings doesn't open over the first-run wizard ([#999](https://github.com/e-dream-ai/client/issues/999))
+- The decoder's wait for the GPU before a seek can end ([#1001](https://github.com/e-dream-ai/client/issues/1001))
+- The screensaver preview's message pump stops on an error ([#998](https://github.com/e-dream-ai/client/issues/998))
+- Fullscreen cursor follows the 5 s idle rule; Escape in Settings doesn't leave fullscreen ([#1051](https://github.com/e-dream-ai/client/issues/1051))
 
 ### Mac
-- Each user gets their own data folder ([#902](https://github.com/e-dream-ai/client/issues/902), [#957](https://github.com/e-dream-ai/client/issues/957))
-- Exit cleanly or show black when no Metal device exists ([#929](https://github.com/e-dream-ai/client/issues/929))
-- Do not crash on quit ([#918](https://github.com/e-dream-ai/client/issues/918))
-- Save settings right away ([#941](https://github.com/e-dream-ai/client/issues/941))
-- Preserve Bugsnag's SIGSEGV handler ([#918](https://github.com/e-dream-ai/client/issues/918))
-- Vendor the official Sparkle 2.10.1, replacing a re-signed 2.9.0 beta ([#845](https://github.com/e-dream-ai/client/issues/845))
+- Video colours match Windows and a BT.709 reference ([#1029](https://github.com/e-dream-ai/client/issues/1029))
+- Leaving fullscreen lets the display sleep again ([#1014](https://github.com/e-dream-ai/client/issues/1014))
+- The reachability check is an atomic read, not a DNS lookup ([#1023](https://github.com/e-dream-ai/client/issues/1023))
+- Settings doesn't close while a sign-in request runs ([#1016](https://github.com/e-dream-ai/client/issues/1016))
+- A failed YUV texture creation doesn't crash the renderer ([#1017](https://github.com/e-dream-ai/client/issues/1017))
+- A missing Metal shader library is logged ([#1018](https://github.com/e-dream-ai/client/issues/1018))
+- One mouse-move monitor; on every platform, one idle-cursor timer, not one per move ([#1020](https://github.com/e-dream-ai/client/issues/1020))
+- Build against the system libcurl's headers, log the curl version, and remove vcpkg's curl from the committed cache ([#1010](https://github.com/e-dream-ai/client/issues/1010))
+
+### Screensaver
+- Each display draws at its own screen's resolution ([#1056](https://github.com/e-dream-ai/client/issues/1056))
+- A frame with no drawable is skipped, not shown again ([#1019](https://github.com/e-dream-ai/client/issues/1019))
+- The SIGSEGV handler can't hang the process ([#1021](https://github.com/e-dream-ai/client/issues/1021))
 
 ### Linux
-- Change the storage location from Settings, as on Mac and Windows; the folder is typed, with no picker yet ([#603](https://github.com/e-dream-ai/client/issues/603), [#949](https://github.com/e-dream-ai/client/issues/949))
-- Instance lock: a second copy runs in busy mode ([#948](https://github.com/e-dream-ai/client/issues/948))
-- Fix a use-after-free at quit in the hide-cursor timer, and a data race on the remaining quota ([1b8a7a58](https://github.com/e-dream-ai/client/commit/1b8a7a587989907f4d500c74728763bc637aff9f))
-- AppImage build: every download is pinned to a tagged release and checked against a SHA-256; OpenSSL 3.5.10 ([#966](https://github.com/e-dream-ai/client/issues/966))
-- Fix Preserve Aspect Ratio ([#973](https://github.com/e-dream-ai/client/issues/973))
+- Cut, copy and paste through the system clipboard, with no helper programs ([#1065](https://github.com/e-dream-ai/client/issues/1065))
+- Control-F toggles full screen, as on Windows; plain F does nothing ([83024c21](https://github.com/e-dream-ai/client/commit/83024c21))
+- The idle cursor hides in fullscreen only, on X11 and Wayland alike ([#1064](https://github.com/e-dream-ai/client/issues/1064))
+- Remove the console sign-in prompt ([#1092](https://github.com/e-dream-ai/client/issues/1092))
+- Settings: sign-in runs off the render thread, shows its errors, and explains an account change ([#1032](https://github.com/e-dream-ai/client/issues/1032))
+- Wizard: a sign-in that finishes after Skip still signs in ([#1041](https://github.com/e-dream-ai/client/issues/1041))
+- Dialogs find fonts on Fedora and openSUSE too, else use Lato ([#1036](https://github.com/e-dream-ai/client/issues/1036))
+- Wayland: shortcuts work with Caps Lock or Shift on ([#1025](https://github.com/e-dream-ai/client/issues/1025))
+- Wayland: held keys repeat ([#1027](https://github.com/e-dream-ai/client/issues/1027))
+- Wayland: follow the compositor's fullscreen, and leave it at the old size ([#1034](https://github.com/e-dream-ai/client/issues/1034))
+- Free a texture only once no frame in flight uses it, and retire its old image when it changes size ([#1035](https://github.com/e-dream-ai/client/issues/1035))
+- A failed Vulkan submit stops drawing instead of hanging ([#1031](https://github.com/e-dream-ai/client/issues/1031))
+- Create the swapchain with what the surface supports ([#1038](https://github.com/e-dream-ai/client/issues/1038)), and recreate it in a safe order ([#1042](https://github.com/e-dream-ai/client/issues/1042))
+- GPU frame timing respects the queue's timestamp bits ([#1039](https://github.com/e-dream-ai/client/issues/1039))
+- Start with HOME unset ([#1024](https://github.com/e-dream-ai/client/issues/1024))
+- Log each way the window closes ([#1030](https://github.com/e-dream-ai/client/issues/1030))
+- AppImage: AppRun doesn't set LD_LIBRARY_PATH, so programs the client starts get the host's libraries ([#1033](https://github.com/e-dream-ai/client/issues/1033))
+- AppImage build: C99 scanf in the glibc shim, and build-script fixes ([#1043](https://github.com/e-dream-ai/client/issues/1043))
 
-**Full Changelog**: https://github.com/e-dream-ai/client/compare/0.17.3...0.17.5</description>
+**Full Changelog**: https://github.com/e-dream-ai/client/compare/0.17.5...0.17.6</description>
         </item>
     </channel>
 </rss>
