@@ -1,0 +1,7 @@
+strictPeerDependencies: true
+
+trustPolicy: no-downgrade
+
+# Next.js uses sharp only to optimize images, which a static export does not do.
+allowBuilds:
+  sharp: false

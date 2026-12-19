@@ -6,13 +6,13 @@ Marketing website for infinidream.ai. Next.js static site with sections for feat
 
 ## Stack
 
-- **Framework:** Next.js 15 with Turbopack
+- **Framework:** Next.js 16 with Turbopack, exported as a static site
 - **Language:** TypeScript, React 19
 - **Styling:** Tailwind CSS 4, PostCSS
 - **UI:** Radix UI, Lucide React icons, FontAwesome
 - **Animation:** Motion library
 - **Code Quality:** Biome (linting/formatting)
-- **Package Manager:** pnpm
+- **Package Manager:** pnpm 12, Node 26
 
 ## Project Structure
 
@@ -52,4 +52,6 @@ pnpm run biome:check  # Run all checks (lint + format)
 
 ## Deployment
 
-Cloudflare — auto-deploy on push to `main`.
+Cloudflare — auto-deploy on push to `main`. There is no stage: check the Cloudflare preview of the pull request before merging.
+
+`public/alpha/appcast.xml` and `public/stage/appcast.xml` are the update feeds of the desktop client. Its release script pushes them here.
